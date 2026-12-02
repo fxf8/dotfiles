@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Manual launcher for the hold-to-click daemon.
+# Runs in the foreground; Ctrl-C to stop.
+# Passes all arguments through — try `autoclick --help` for options.
+exec python3 "$HOME/Projects/dotfiles/scripts/autoclick.py" "$@"
