@@ -36,7 +36,12 @@ return {
                 buf_map('n', 'K', vim.lsp.buf.hover, 'Hover Documentation')
                 buf_map('n', '<leader>ln', vim.lsp.buf.rename, 'Rename Symbol')
                 buf_map('n', '<leader>la', vim.lsp.buf.code_action, 'Code Action')
-                buf_map('n', '<leader>lf', vim.lsp.buf.format, 'Format Code')
+                local sv_format = require('fuexfollets.systemverilog_format')
+                if sv_format.filetypes[vim.bo[bufnr].filetype] then
+                    buf_map('n', '<leader>lf', function() sv_format.format(bufnr) end, 'Format Code')
+                else
+                    buf_map('n', '<leader>lf', vim.lsp.buf.format, 'Format Code')
+                end
                 buf_map('n', '<leader>ly', vim.lsp.buf.document_symbol, 'Document Symbols')
                 buf_map('n', '<leader>ls', vim.lsp.buf.workspace_symbol, 'Workspace Symbols')
                 buf_map('n', '<leader>ld', vim.diagnostic.open_float, 'Open Diagnostics')
